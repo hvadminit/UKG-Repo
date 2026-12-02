@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HV Health and Safety - UKG PDF Timesheet Splitter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="logo.jpg" alt="Company Logo" class="logo">
+            <h1>UKG PDF Timesheet Splitter</h1>
+            <p class="subtitle">Split employee timesheets into individual PDFs</p>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h2>Drop your PDF here</h2>
+                <p>or click to browse</p>
+                <input type="file" id="fileInput" accept=".pdf" hidden>
+            </div>
+        </div>
+
+        <div class="file-info" id="fileInfo" style="display: none;">
+            <div class="file-name">
+                <span class="file-icon">📎</span>
+                <span id="fileName"></span>
+            </div>
+            <button class="btn btn-primary" id="processBtn">
+                <span class="btn-text">Process PDF</span>
+                <span class="btn-loader" style="display: none;">⏳</span>
+            </button>
+        </div>
+
+        <div class="progress-container" id="progressContainer" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Processing...</p>
+        </div>
+
+        <div class="results" id="results" style="display: none;">
+            <h3>✅ Processing Complete!</h3>
+            <div class="results-list" id="resultsList"></div>
+            <button class="btn btn-primary" id="downloadZipBtn">📦 Download All as ZIP</button>
+            <button class="btn btn-secondary" id="downloadAllBtn">Download All Files Individually</button>
+            <button class="btn btn-secondary" id="resetBtn">Process Another PDF</button>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+    </div>
+
+    <script src="script.js?v=20260916"></script>
+</body>
+</html>

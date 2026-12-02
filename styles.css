@@ -1,0 +1,340 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #010889 0%, #1a2a6f 50%, #010889 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: #fffffe;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(1, 8, 137, 0.4);
+    max-width: 800px;
+    width: 100%;
+    padding: 40px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.header h1 {
+    color: #1a2a6f;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #1a2a6f;
+    font-size: 1.1em;
+    opacity: 0.8;
+}
+
+.upload-area {
+    border: 3px dashed #d6b018;
+    border-radius: 15px;
+    padding: 60px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f1d59b;
+}
+
+.upload-area:hover {
+    border-color: #dfab35;
+    background: #f1d59b;
+    transform: scale(1.02);
+}
+
+.upload-area.dragover {
+    border-color: #d6b018;
+    background: #dfab35;
+    transform: scale(1.05);
+}
+
+.upload-content {
+    pointer-events: none;
+}
+
+.upload-icon {
+    width: 80px;
+    height: 80px;
+    color: #1a2a6f;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+.upload-area h2 {
+    color: #1a2a6f;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.upload-area p {
+    color: #1a2a6f;
+    font-size: 1.1em;
+    opacity: 0.8;
+}
+
+.file-info {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f1d59b;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border: 2px solid #d6b018;
+}
+
+.file-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    color: #1a2a6f;
+    font-weight: 500;
+    overflow: hidden;
+}
+
+.file-icon {
+    font-size: 1.5em;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #010889 0%, #1a2a6f 100%);
+    color: #fffffe;
+    border: 2px solid #d6b018;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1a2a6f 0%, #010889 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(1, 8, 137, 0.5);
+    border-color: #dfab35;
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: #d6b018;
+    color: #1a2a6f;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    background: #dfab35;
+    color: #010889;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(214, 176, 24, 0.5);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.progress-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f1d59b;
+    border-radius: 10px;
+    border: 2px solid #d6b018;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: #fffffe;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border: 2px solid #1a2a6f;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #010889 0%, #1a2a6f 50%, #d6b018 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 15px;
+}
+
+.progress-text {
+    text-align: center;
+    color: #1a2a6f;
+    font-weight: 600;
+}
+
+.results {
+    margin-top: 30px;
+    padding: 30px;
+    background: #f1d59b;
+    border-radius: 10px;
+    border: 2px solid #d6b018;
+}
+
+.results h3 {
+    color: #1a2a6f;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    text-align: center;
+    font-weight: 700;
+}
+
+.results-list {
+    margin-bottom: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.result-item {
+    padding: 15px;
+    background: #fffffe;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(1, 8, 137, 0.2);
+    border: 1px solid #d6b018;
+}
+
+.result-item-name {
+    flex: 1;
+    color: #1a2a6f;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.result-item-download {
+    padding: 8px 20px;
+    background: #010889;
+    color: #fffffe;
+    border: 1px solid #d6b018;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.result-item-download:hover {
+    background: #1a2a6f;
+    border-color: #dfab35;
+    transform: translateY(-2px);
+}
+
+.results .btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.error-message {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f1d59b;
+    border: 2px solid #d6b018;
+    border-radius: 8px;
+    color: #1a2a6f;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Scrollbar styling */
+.results-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.results-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.results-list::-webkit-scrollbar-thumb {
+    background: #010889;
+    border-radius: 10px;
+}
+
+.results-list::-webkit-scrollbar-thumb:hover {
+    background: #1a2a6f;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    .logo {
+        max-width: 150px;
+    }
+
+    .header h1 {
+        font-size: 2em;
+    }
+
+    .file-info {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

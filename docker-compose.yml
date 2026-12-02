@@ -1,0 +1,17 @@
+name: ukg-pdf-splitter
+
+services:
+  ukg-pdf-splitter:
+    build: .
+    image: ukg-pdf-splitter:latest
+    container_name: ukg-pdf-splitter
+    restart: unless-stopped
+    networks:
+      - edgenet
+    expose:
+      - "80"
+
+networks:
+  edgenet:
+    name: edge-stack_edgenet
+    external: true
